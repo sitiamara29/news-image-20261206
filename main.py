@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 import struct
 import zlib
 import math
@@ -382,5 +383,7 @@ def write_png(filename, width, height, rgb_data):
 if __name__ == '__main__':
     print("Rendering 6 December 2026 world news image...")
     rgb = render()
-    write_png("news-image.png", W, H, rgb)
+    outdir = os.environ.get('MAKEFUN_OUTPUT_DIR') or os.path.dirname(os.path.abspath(__file__))
+    os.makedirs(outdir, exist_ok=True)
+    write_png(os.path.join(outdir, "news-image.png"), W, H, rgb)
     print("Successfully generated news-image.png (1200x628)")
